@@ -16,7 +16,10 @@ async function openInvitation() {
     frame.title = 'การ์ดของคุณ';
     frame.allow = 'autoplay';
     frame.addEventListener('load', () => {
-      document.title = frame.contentDocument.title || frame.title;
+      const card = frame.contentDocument;
+      document.title = card.title || frame.title;
+      const icon = card.querySelector('link[rel~="icon"]');
+      if (icon) document.querySelector('link[rel~="icon"]').replaceWith(icon.cloneNode(true));
     }, {once: true});
     frame.srcdoc = new TextDecoder().decode(content);
     document.body.replaceChildren(frame);
